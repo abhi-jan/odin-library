@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odin Library</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <button id="new-btn">New Book</button>
+    <div id="container">
+
+    </div>
+
+    <dialog id="new-book-dialog">
+      <form id="new-book-form">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text">
+
+        <label for="author">Author</label>
+        <input id="author" name="author" type="text">
+
+        <label for="publisher">Publisher</label>
+        <input id="publisher" name="publisher" type="text">
+
+        <label for="identifier">Identifier</label>
+        <input id="identifier" name="identifier" type="text">
+
+        <label for="date_p">Publication year</label>
+        <input id="date_p" name="date_p" type="number">
+
+        <button id="close-dialog" type="submit" formmethod="dialog">Close</button>
+        <button id="add-book" type="submit">Add book</button>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
