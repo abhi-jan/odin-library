@@ -67,11 +67,11 @@ function DisplayBooks() {
 
     const checkButton = document.createElement("button");
     checkButton.textContent = `Book Checked out or Not`;
- 
+    checkButton.classList.add("check-button");
 
     const readButton = document.createElement("button");
     readButton.textContent = `Book Read or Not`;
-    
+    readButton.classList.add("read-button");
    
     buttons.appendChild(checkButton);
     buttons.appendChild(readButton);
@@ -81,6 +81,22 @@ function DisplayBooks() {
 
     container.appendChild(bookCard);
   }
+
+  const checkButtons = container.querySelectorAll(".check-button");
+  checkButtons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      myLibrary[index].isCheckedOut = !myLibrary[index].isCheckedOut;
+      DisplayBooks();
+    });
+  });
+
+  const readButtons = container.querySelectorAll(".read-button");
+  readButtons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      myLibrary[index].isRead = !myLibrary[index].isRead;
+      DisplayBooks();
+    });
+  });
 }
 
 const newBookButton = document.getElementById("new-btn");
@@ -118,6 +134,8 @@ addBookToLibrary("Little Women", "Louisa May Alcott", "Roberts Brothers", "978-0
 addBookToLibrary("The Time Machine", "H. G. Wells", "William Heinemann", "978-0451530707", "1895");
 
 DisplayBooks();
+
+
 
 
 
